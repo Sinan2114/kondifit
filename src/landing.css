@@ -64,11 +64,11 @@ em{font-style:normal;color:#929299}
 .facts span{font-size:13px;border:1px solid #ffffff14;color:#c6c6cc;padding:6px 12px;border-radius:30px;background:#ffffff06}
 .stage,.feature{position:relative;isolation:isolate}
 .stage{display:flex;justify-content:center;align-items:center;padding:16px 0 44px}
-.stage:before,.phone:before{content:"";position:absolute;inset:-10%;z-index:-1;background:radial-gradient(ellipse,#10b98128,transparent 68%)}
+.stage:before,.phone:before{content:"";position:absolute;inset:-10% 0;z-index:-1;background:radial-gradient(ellipse,#10b98128,transparent 68%)}
 .phone{position:relative;width:min(310px,85%);margin:auto;border-radius:15% / 7%;padding:6px;background:#101012;box-shadow:0 0 0 2px #65656b,0 0 0 3px #242426,0 26px 60px #0009}
 .phone img{display:block;width:100%;height:auto;border-radius:14% / 6.5%}
-.stage .phone{width:49%;margin:0;transform:rotate(-6deg);translate:0 var(--depth,0px);transition:transform .85s var(--ease);z-index:1}
-.stage .phone+.phone{width:43%;margin-left:-2%;transform:rotate(7deg);translate:0 calc(40px - var(--depth,0px));z-index:0}
+.stage .phone{width:47%;margin:0;transform:rotate(-6deg);translate:0 var(--depth,0px);transition:transform .85s var(--ease);z-index:1}
+.stage .phone+.phone{width:43%;margin-left:1%;transform:rotate(7deg);translate:0 calc(40px - var(--depth,0px));z-index:0}
 .stage .phone:hover{transform:rotate(0) scale(1.04);z-index:2}
 .band{padding:100px 0}
 .alt,.navyband{background:#0a0a0c}
@@ -104,7 +104,7 @@ footer small{border-top:1px solid #ffffff16;padding-top:24px;margin-top:34px;fon
 .hero{text-align:center;padding-block:56px;gap:42px}
 .intro p{margin-inline:auto}
 .btns,.facts{justify-content:center}
-.stage{width:min(100%,520px);margin:auto}
+.stage{width:min(96%,520px);margin:auto}
 .feature{gap:44px}
 .feature.flip .ftext{order:0}
 .band{padding:66px 0}
