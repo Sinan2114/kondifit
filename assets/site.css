@@ -8,15 +8,15 @@
 
 :root{
   color-scheme:light dark;
-  --bg:light-dark(#f5f2ec,#16100d);
-  --card:light-dark(#ffffff,#221a15);
-  --ink:light-dark(#1d1712,#f3ece2);
-  --mute:light-dark(#6d6258,#b5a898);
-  --line:light-dark(#e4ddd2,#3a2f27);
-  --gold:light-dark(#9a7232,#d6aa62);
-  --gold-soft:light-dark(#f1e5cf,#3a2c1b);
-  --navy:#172236;
-  --esp:#16100d;
+  --bg:light-dark(#f6faf7,#071c14);
+  --card:light-dark(#ffffff,#0d241a);
+  --ink:light-dark(#101c16,#f3f7f2);
+  --mute:light-dark(#57665d,#aebdb2);
+  --line:light-dark(#dbe7df,#294335);
+  --gold:light-dark(#087744,#59e39a);
+  --gold-soft:light-dark(#e4f4ea,#153625);
+  --navy:#0b3b2a;
+  --esp:#071c14;
   --protein:#3e9b6e;--carbs:#d99a2b;--fat:#c4613f;--water:#4b8fd1;
   --serif:Fraunces,"New York",Georgia,serif;
   --sans:Inter,-apple-system,system-ui,"Segoe UI",sans-serif;
@@ -56,7 +56,7 @@ em{font-family:var(--serif);font-style:italic}
 }
 
 /* hero */
-.hero{background:var(--esp);color:#f3ece2;position:relative;overflow:hidden}
+.hero{background:linear-gradient(145deg,#06160f 0%,#0b3b2a 56%,#075033 100%);color:#f3f7f2;position:relative;overflow:hidden}
 .hero::before{content:"";position:absolute;width:900px;height:900px;right:-260px;top:-200px;border-radius:50%;background:radial-gradient(closest-side,#8a5a2b88,transparent)}
 .hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center;padding-top:64px;padding-bottom:0}
 .hero h1 em{color:#d6aa62}
@@ -175,3 +175,37 @@ footer a{color:#bfb2a2;text-decoration:none;display:block;padding:4px 0}
 footer a:hover{color:#d6aa62}
 footer .brand{color:#f3ece2}
 footer small{display:block;margin-top:36px;border-top:1px solid #ffffff1a;padding-top:20px;color:#8f8273}
+
+/* KondiFit download first, quick to reach on every page */
+.cta{background:#58e39a;color:#062216;padding:10px 20px;border-radius:12px;box-shadow:0 5px 18px #072b1a30;transition:transform .2s,background .2s}
+.cta:hover{background:#85f1b5;transform:translateY(-2px)}
+.cta-short{display:none}
+.download-row{display:flex;align-items:center;gap:15px;flex-wrap:wrap;margin-top:28px}
+.appstore-badge{display:inline-flex;align-items:center;gap:15px;min-width:236px;padding:12px 17px;background:#fff;color:#09160e;border-radius:17px;text-decoration:none;box-shadow:0 12px 35px #0003;transition:transform .22s,box-shadow .22s}
+.appstore-badge:hover{transform:translateY(-4px);box-shadow:0 19px 42px #0005}
+.appstore-badge svg{width:34px;height:34px;flex:none}
+.appstore-badge span:nth-child(2){display:flex;flex-direction:column;line-height:1.16}
+.appstore-badge small{font-size:12px;letter-spacing:.025em;color:#405247}
+.appstore-badge b{font-size:23px;letter-spacing:-.035em}
+.appstore-badge .badge-arrow{margin-left:auto;font-size:22px;color:#087744}
+.download-note{color:#b7c9bd;font-size:14px;margin-top:12px}
+.hero::before{width:760px;height:760px;right:-210px;top:-100px;background:radial-gradient(closest-side,#2ce18a36,transparent)}
+.hero .phone{transition:transform .7s cubic-bezier(.2,.7,.2,1);animation:phone-arrive .9s both}
+.hero .phone+.phone{animation-delay:.14s}
+@keyframes phone-arrive{from{opacity:0;transform:translateY(34px) rotate(2deg)}to{opacity:1;transform:translateY(0) rotate(0)}}
+.card{transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.card:hover{transform:translateY(-5px);border-color:#58e39a70;box-shadow:0 15px 36px #061b1020}
+section.band{scroll-margin-top:82px}
+@media(max-width:820px){
+ .top .wrap{gap:7px 12px}
+ .cta{padding:8px 14px}
+ .cta-label{display:none}.cta-short{display:inline}
+ .menu a{padding:7px 10px}
+ .download-row{align-items:stretch}
+ .appstore-badge{flex:1 1 210px}
+ .download-row .btn{flex:1 1 auto;justify-content:center}
+ .hero .phones{padding:5px 5px 0}
+ .hero .phone{width:min(280px,55%)}
+ .hero .phone+.phone{width:min(230px,43%)}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}

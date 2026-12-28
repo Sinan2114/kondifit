@@ -34,7 +34,7 @@ def head(title, desc, current, lang="tr"):
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <meta name="claude:search" content="KondiFit iPhone kalori ve antrenman uygulamasının web sitesi: ana sayfa, ekran ekran kullanım kılavuzu, destek ve sık sorulanlar, gizlilik politikası, kullanım koşulları ve açık kaynak bilgileri. Espresso, krem ve lacivert renkler, serif başlıklar, altın vurgu. Uygulama destek sitesi, yardım merkezi.">
-<meta name="theme-color" content="#16100d">
+<meta name="theme-color" content="#0b3b2a">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">
 <link rel="icon" href="assets/img/icon.png"><link rel="apple-touch-icon" href="assets/img/icon.png">
 <link rel="stylesheet" href="assets/site.css">
@@ -42,7 +42,7 @@ def head(title, desc, current, lang="tr"):
 <header class="top"><div class="wrap">
 <a class="brand" href="index.html"><img src="assets/img/icon.png" alt="">KondiFit</a>
 <nav class="menu" aria-label="Site">{links}</nav>
-<a class="cta" href="{STORE}">App Store</a>
+<a class="cta" href="{STORE}"><span class="cta-label">Uygulamayı indir</span><span class="cta-short">İndir</span></a>
 </div></header>
 """
 
