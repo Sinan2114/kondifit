@@ -3,12 +3,12 @@
 header and footer and writes it to the repository root.
 Run from anywhere:  python3 src/build.py
 """
-import pathlib, re, base64, json
+import pathlib, re, base64
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGES = ROOT / "src" / "pages"
 STORE = "https://apps.apple.com/tr/app/kondifit-kalori-ve-antrenman/id6846173702"
-MAIL = "weldhype219@gmail.com"
+MAIL = "contact.kondifit@gmail.com"
 REPO = "https://github.com/Sinan2114/kondifit"
 
 MENU = [
@@ -33,8 +33,8 @@ def head(title, desc, current, lang="tr"):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<meta name="claude:search" content="KondiFit iPhone kalori ve antrenman uygulamasının web sitesi: ana sayfa, ekran ekran kullanım kılavuzu, destek ve sık sorulanlar, gizlilik politikası, kullanım koşulları ve açık kaynak bilgileri. Espresso, krem ve lacivert renkler, serif başlıklar, altın vurgu. Uygulama destek sitesi, yardım merkezi.">
-<meta name="theme-color" content="#0b3b2a">
+<meta name="claude:search" content="KondiFit iPhone kalori ve antrenman uygulamasının web sitesi: ana sayfa, ekran ekran kullanım kılavuzu, destek ve sık sorulanlar, gizlilik politikası, kullanım koşulları ve açık kaynak bilgileri. Uygulama destek sitesi, yardım merkezi.">
+<meta name="theme-color" content="#0a0a0c">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">
 <link rel="icon" href="assets/img/icon.png"><link rel="apple-touch-icon" href="assets/img/icon.png">
 <link rel="stylesheet" href="assets/site.css">
@@ -56,7 +56,7 @@ def foot():
 <div><h4>Yardım</h4><a href="destek.html">Destek ve SSS</a><a href="mailto:{MAIL}">{MAIL}</a><a href="destek.html#en">Support (English)</a></div>
 <div><h4>Yasal</h4><a href="gizlilik-politikasi.html">Gizlilik politikası</a><a href="kosullar.html">Kullanım koşulları</a><a href="acik-kaynak.html">Açık kaynak</a><a href="gizlilik-politikasi.html#en">Privacy (English)</a></div>
 </div>
-<small>© 2026 KondiFit · Bu sitenin kaynak kodu herkese açık: <a style="display:inline" href="{REPO}">GitHub</a>. KondiFit tıbbi bir cihaz değildir; sağlık kararların için doktoruna danış.</small>
+<small>© 2026 KondiFit. KondiFit tıbbi bir cihaz değildir; sağlık kararların için doktoruna danış.</small>
 </div></footer>
 """
 
@@ -67,18 +67,19 @@ def embedded(file):
     return f"data:{kind};base64,{data}"
 
 
-def landing(meta, body):
+def landing(meta, body, standalone=False):
     css = (ROOT / "src/landing.css").read_text()
     fonts = ""
     for subset, ranges in [("latin", "U+0000-00FF,U+2000-206F,U+2190-21FF"), ("ext", "U+0100-024F")]:
         url = embedded(f"fonts/inter-{subset}.woff2")
         fonts += f"@font-face{{font-family:Inter;font-weight:400 600;font-display:swap;src:url({url});unicode-range:{ranges}}}\n"
-    icon = embedded("img/icon.png")
-    body = body.replace("assets/img/icon.png", icon)
-    for page, _ in MENU[1:]:
-        body = body.replace(f'href="{page}"', f'href="https://sinan2114.github.io/kondifit/{page}"')
-    images = {name: embedded(f"img/{name}.jpg") for name in ("food_l", "workout_l", "coach_l")}
-    body = body.replace("assets/img/food_l.jpg", images.pop("food_l"))
+    icon = "assets/img/icon.png"
+    if standalone:
+        for path in set(re.findall(r'src="(assets/img/[^"]+)"', body)):
+            body = body.replace(path, embedded(path.removeprefix("assets/")))
+        icon = embedded("img/icon.png")
+        for page, _ in MENU:
+            body = body.replace(f'href="{page}', f'href="https://sinan2114.github.io/kondifit/{page}')
     js = (ROOT / "src/landing.js").read_text()
     return f"""<!doctype html>
 <html lang="tr" id="top"><head><meta charset="utf-8">
@@ -91,21 +92,22 @@ def landing(meta, body):
 <style>{fonts}{css}</style></head><body>
 {body}
 <script>
-const images = {json.dumps(images)};
-images.food_l = document.querySelector('#screen').src;
 {js}
 </script></body></html>
 """
 
 
-def build():
+def build(standalone_path=None):
     for src in sorted(PAGES.glob("*.html")):
         text = src.read_text(encoding="utf-8")
         meta = dict(re.findall(r"^<!--\s*(\w+):\s*(.*?)\s*-->$", text, re.M))
         body = re.sub(r"^<!--\s*\w+:.*?-->\n", "", text, flags=re.M)
         body = body.replace("{STORE}", STORE).replace("{MAIL}", MAIL).replace("{REPO}", REPO).replace("{APPLE}", APPLE)
         if src.name == "index.html":
+            body += foot()
             (ROOT / src.name).write_text(landing(meta, body), encoding="utf-8")
+            if standalone_path:
+                standalone_path.write_text(landing(meta, body, standalone=True), encoding="utf-8")
             continue
         script = '<script src="assets/site.js"></script>\n' if meta.get("script") == "yes" else ""
         out = head(meta["title"], meta["desc"], src.name, meta.get("lang", "tr")) + body + foot() + script + "</body></html>\n"
@@ -114,4 +116,5 @@ def build():
 
 
 if __name__ == "__main__":
-    build()
+    import sys
+    build(pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else None)
