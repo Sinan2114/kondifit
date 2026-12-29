@@ -53,7 +53,7 @@ def foot():
 <div><a class="brand" href="index.html"><img src="assets/img/icon-dark.png" alt="">KondiFit</a>
 <p>Kalori, antrenman ve koç tek uygulamada. Hesap yok, reklam yok, kayıtların telefonunda.</p></div>
 <div><h4>Uygulama</h4><a href="{STORE}">App Store</a><a href="kilavuz.html">Kullanım kılavuzu</a><a href="kilavuz.html#premium">Premium</a></div>
-<div><h4>Yardım</h4><a href="destek.html">Destek ve SSS</a><a href="mailto:{MAIL}">{MAIL}</a><a href="destek.html#en">Support (English)</a></div>
+<div><h4>Yardım</h4><a href="destek.html">Destek ve SSS</a><a href="mailto:{MAIL}">{MAIL}</a><a href="destek.html#en">Support (English)</a><a href="acik-kaynak.html#katki">KondiFit’e katkı ver</a></div>
 <div><h4>Yasal</h4><a href="gizlilik-politikasi.html">Gizlilik politikası</a><a href="kosullar.html">Kullanım koşulları</a><a href="acik-kaynak.html">Açık kaynak</a><a href="gizlilik-politikasi.html#en">Privacy (English)</a></div>
 </div>
 <small>© 2026 KondiFit. KondiFit tıbbi bir cihaz değildir; sağlık kararların için doktoruna danış.</small>
